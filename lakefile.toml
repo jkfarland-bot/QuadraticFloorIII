@@ -1,0 +1,24 @@
+name = "QuadraticFloorIII"
+version = "0.1.0"
+defaultTargets = ["QuadraticFloorIII", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.35.0"
+
+[[require]]
+name = "QuadraticFloorII"
+git = "https://github.com/jkfarland-bot/QuadraticFloorII"
+rev = "c05910e87fe3156eae402f27c0beb40020238b2b"
+
+[[lean_lib]]
+name = "QuadraticFloorIII"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

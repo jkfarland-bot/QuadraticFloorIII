@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "QuadraticFloorIII.char_sq_eq_one_iff",
+    "QuadraticFloorIII.fibre_prime",
+    "QuadraticFloorIII.fibre_coordinates",
+    "QuadraticFloorIII.F_inv",
+    "QuadraticFloorIII.fibre_inversion",
+    "QuadraticFloorIII.F_real",
+    "QuadraticFloorIII.F_three_mod_four",
+    "QuadraticFloorIII.F_one",
+    "QuadraticFloorIII.omega7_neg_one",
+    "QuadraticFloorIII.omega7_two",
+    "QuadraticFloorIII.omega7_cube",
+    "QuadraticFloorIII.omega7_ne_one",
+    "QuadraticFloorIII.floorSum_odd",
+    "QuadraticFloorIII.seven_sextic",
+    "QuadraticFloorIII.seven_quadratic",
+    "QuadraticFloorIII.seven_characters",
+    "QuadraticFloorIII.seven_even"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
