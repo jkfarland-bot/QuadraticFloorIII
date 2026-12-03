@@ -35,15 +35,15 @@ sources:
       Remark 4.2 and Theorem 4.3 (a computation).
     license: "CC-BY-4.0"
     author_endorsement: "participated"
-  - title: "QuadraticFloorII: a Lean 4 formalization of fibre sums and quartic traces at conductor 8lp"
-    authors:
-      - "Joseph S. Farland"
-    type: "software"
-    location: "https://github.com/jkfarland-bot/QuadraticFloorII, commit c05910e; doi:10.5281/zenodo.23794942"
-    relationship: "builds_on"
-    note: "Supplies floorSum, Admissible, eta, bern, vartheta, fibre, sqClasses, legChar, the fibre-sum theorem, its realness, the Euler factor and the square-class lemmas."
-    license: "Apache-2.0"
-    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/jkfarland-bot/QuadraticFloorII"
+    relationship: "builds-on"
+    note: >-
+      QuadraticFloorII: a Lean 4 formalization of fibre sums and quartic traces at conductor 8lp.
+      https://github.com/jkfarland-bot/QuadraticFloorII, commit c05910e; doi:10.5281/zenodo.23794942. Supplies
+      floorSum, Admissible, eta, bern, vartheta, fibre, sqClasses, legChar, the fibre-sum theorem, its realness, the
+      Euler factor and the square-class lemmas.
 
 status:
   scope: >-

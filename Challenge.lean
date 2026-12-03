@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import QuadraticFloorII
 
 @[expose] public section
 
@@ -13,8 +12,60 @@ This file is the statement surface for Lean's comparator. It restates the defini
 `Solution.lean` proves every statement with the same name and type, using the development in
 `QuadraticFloorIII/`. `QuadraticFloorII` supplies the floor sum `floorSum`, admissible pairs, `η_p = eta p`,
 the first Bernoulli number `bern`, the twisted characters `vartheta`, the fibres `fibre`, the Legendre
-character `legChar` and the square classes `sqClasses`.
+character `legChar` and the square classes `sqClasses`; their definitions are restated below.
 -/
+
+/-!
+## Definitions of the dependency QuadraticFloorII
+
+Restated verbatim from QuadraticFloorII (`QuadraticFloorII/Defs.lean` and `Quartic.lean`, commit c05910e), so that
+this file imports only Mathlib; Comparator checks them against QuadraticFloorII's own definitions, bodies included.
+-/
+
+namespace QuadraticFloorII
+
+open Finset
+
+/-- **The quadratic floor sum** `𝒮_{A,B,C}(p) = ∑_{n=0}^{p-1} (-1)^{⌊(A n² + B n + C)/p⌋}`.
+Integer division `/` by the positive integer `p` rounds down. -/
+def floorSum (A B C : ℤ) (p : ℕ) : ℤ :=
+  ∑ n ∈ range p, (((A * n ^ 2 + B * n + C) / (p : ℤ)).negOnePow : ℤ)
+
+/-- **Admissibility** (Definition 2.2): `B` is odd, `gcd(B, A) = 1`, and
+`1 ≤ B² - 4AC < 4A`. -/
+def Admissible (A : ℕ) (B C : ℤ) : Prop :=
+  Odd B ∧ Int.gcd B A = 1 ∧ 1 ≤ B ^ 2 - 4 * A * C ∧ B ^ 2 - 4 * A * C < 4 * A
+
+/-- `η_p = χ_{-8p}`: the Jacobi symbol `(-8p / x)` for odd `x`, and `0` for even `x`. -/
+def eta (p x : ℕ) : ℤ := if Even x then 0 else jacobiSym (-8 * p) x
+
+/-- The first Bernoulli number `B_{1,f}^{(q)} = (1/q) ∑_{x=1}^{q} x f(x)`. -/
+noncomputable def bern (q : ℕ) (f : ℕ → ℂ) : ℂ :=
+  (1 / (q : ℂ)) * ∑ x ∈ Icc 1 q, (x : ℂ) * f x
+
+open Classical in
+/-- `ϑ_{p,ψ} = η_p χ_{-4}^{δ_ψ} ψ`, where `ψ(-1) = (-1)^{δ_ψ}`; here `χ_{-4}^1 = χ_{-4}` and
+`χ_{-4}^0 = χ_{-4}²` is the principal character modulo `4`. -/
+noncomputable def vartheta {A : ℕ} (p : ℕ) (ψ : DirichletCharacter ℂ A) (x : ℕ) : ℂ :=
+  (eta p x : ℂ) *
+    (if ψ (-1) = -1 then (ZMod.χ₄ (x : ZMod 4) : ℂ) else (ZMod.χ₄ (x : ZMod 4) : ℂ) ^ 2) *
+    ψ (x : ZMod A)
+
+open Classical in
+/-- The fibre `𝓕(ψ₀) = {ψ : ψ² = ψ₀²}` of the squaring map on characters modulo `A`. -/
+noncomputable def fibre {A : ℕ} [NeZero A] (ψ₀ : DirichletCharacter ℂ A) : Finset (DirichletCharacter ℂ A) :=
+  Finset.univ.filter fun ψ => ψ ^ 2 = ψ₀ ^ 2
+
+/-- The square classes of nonzero residues modulo `ℓ`: `Q_ℓ = {b² : b ≠ 0}` (for a prime `ℓ` the
+nonzero residues are the units). -/
+noncomputable def sqClasses (ℓ : ℕ) [NeZero ℓ] : Finset (ZMod ℓ) :=
+  (Finset.univ.filter fun b : ZMod ℓ => b ≠ 0).image fun b => b ^ 2
+
+/-- The Legendre symbol modulo `ℓ` as a complex multiplicative character. -/
+noncomputable def legChar (ℓ : ℕ) [Fact ℓ.Prime] : DirichletCharacter ℂ ℓ :=
+  (quadraticChar (ZMod ℓ)).ringHomComp (Int.castRingHom ℂ)
+
+end QuadraticFloorII
 
 namespace QuadraticFloorIII
 
