@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Challenge",
+  "challenge_module": "QuadraticFloorIII.Challenge",
   "solution_module": "Solution",
   "theorem_names": [
     "QuadraticFloorIII.char_sq_eq_one_iff",
@@ -18,7 +18,8 @@
     "QuadraticFloorIII.seven_sextic",
     "QuadraticFloorIII.seven_quadratic",
     "QuadraticFloorIII.seven_characters",
-    "QuadraticFloorIII.seven_even"
+    "QuadraticFloorIII.seven_even",
+    "QuadraticFloorIII.ne_mul_legChar"
   ],
   "definition_names": [],
   "permitted_axioms": [
