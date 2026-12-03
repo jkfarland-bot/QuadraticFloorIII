@@ -14,8 +14,8 @@ admissible pair with `B_s² ≡ s (mod ℓ)` for each `s ∈ Q_ℓ`, and for a c
 
 ## What is formalized
 
-- `char_sq_eq_one_iff`, `fibre_prime`: the characters of order dividing `2` modulo `ℓ` are `1` and `(·/ℓ)`, so the
-  fibre of `ψ` under squaring is `{ψ, ψ (·/ℓ)}`.
+- `char_sq_eq_one_iff`, `fibre_prime`, `ne_mul_legChar`: the characters of order dividing `2` modulo `ℓ` are `1` and
+  `(·/ℓ)`, so the fibre of `ψ` under squaring is `{ψ, ψ (·/ℓ)}`, and these two characters are distinct.
 - `fibre_coordinates`: `∑_{s ∈ Q_ℓ} ψ(s) (𝒮_{ℓ,B_s,C_s}(p) - (-1)^{C_s}) = -F_ψ(p)/2` for every odd prime `ℓ`, every
   odd prime `p ≠ ℓ` and every `ψ`.
 - `F_inv`, `fibre_inversion`: `F_{ψ⁻¹} = conj F_ψ`, and the floor sums from the `F_ψ`:

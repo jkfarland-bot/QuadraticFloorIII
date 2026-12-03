@@ -138,6 +138,10 @@ theorem fibre_prime {ℓ : ℕ} [hℓ : Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) (ψ 
     fibre ψ = {ψ, ψ * legChar ℓ} := by
   sorry
 
+/-- **Lemma 2.2**, second part: the two characters of the fibre are distinct. -/
+theorem ne_mul_legChar {ℓ : ℕ} [hℓ : Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) : ψ ≠ ψ * legChar ℓ := by
+  sorry
+
 theorem fibre_coordinates {p : ℕ} [hp : Fact p.Prime] {ℓ : ℕ} [hℓ : Fact ℓ.Prime] (hp2 : p ≠ 2) (hℓ2 : ℓ ≠ 2)
     (hpℓ : p ≠ ℓ) (ψ : DirichletCharacter ℂ ℓ) (Bq Cq : ZMod ℓ → ℤ)
     (hq : ∀ s ∈ sqClasses ℓ, Admissible ℓ (Bq s) (Cq s) ∧ ((Bq s : ℤ) : ZMod ℓ) ^ 2 = s) :

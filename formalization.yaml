@@ -87,7 +87,11 @@ review:
     The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
     included. Section 5 of the note lists the statement that each theorem of Challenge.lean formalizes. The scripts in
     numerics/ check the statements over a finite range; they are not part of the formal verification. No external
-    referee has reviewed the note or the formalization.
+    referee has reviewed the note or the formalization. On 3 December 2026 every theorem and definition of
+    Challenge.lean was compared with the note by an independent reviewer, a separate instance of Claude Sonnet
+    (Anthropic) with no part in writing the development; its report is review/challenge_review_2026-12-03.md. It
+    approved the statements with notes; it found that the distinctness in Lemma 2.2 had no statement, and ne_mul_legChar
+    was added to Challenge.lean.
 
 alignment:
   namespace: "QuadraticFloorIII"
@@ -96,8 +100,12 @@ alignment:
       lean: "QuadraticFloorIII.char_sq_eq_one_iff"
       module: "Challenge"
       status: "proved"
-    - source: "Lemma 2.2"
+    - source: "Lemma 2.2: the fibre is {psi, psi (./ell)}"
       lean: "QuadraticFloorIII.fibre_prime"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 2.2: the two characters are distinct"
+      lean: "QuadraticFloorIII.ne_mul_legChar"
       module: "Challenge"
       status: "proved"
     - source: "Theorem 3.1(1)"
