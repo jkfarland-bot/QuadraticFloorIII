@@ -1,11 +1,15 @@
 # QuadraticFloorIII
 
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *Quadratic floor sums III: the fibre coordinates at every
-odd prime, and a sextic coordinate at ℓ = 7, formalized in Lean* (preprint, Zenodo, 2026). It is the sequel of
+odd prime, and a sextic coordinate at ℓ = 7, formalized in Lean* (preprint, Zenodo, 2026,
+[doi:10.5281/zenodo.24805520](https://doi.org/10.5281/zenodo.24805520)). It is the sequel of
 [QuadraticFloorII](https://github.com/jkfarland-bot/QuadraticFloorII) (software
 [doi:10.5281/zenodo.23794942](https://doi.org/10.5281/zenodo.23794942); companion paper
 [doi:10.5281/zenodo.23797605](https://doi.org/10.5281/zenodo.23797605)), on which it depends (pinned at commit
 `c05910e`).
+
+Software DOI (all versions): [10.5281/zenodo.24802427](https://doi.org/10.5281/zenodo.24802427); v1.0.0:
+[10.5281/zenodo.24802428](https://doi.org/10.5281/zenodo.24802428).
 
 For an odd prime `p`, `𝒮_{A,B,C}(p) = ∑_{n<p} (-1)^⌊(An² + Bn + C)/p⌋`, `η_p = χ_{-8p}`, `ϑ_{p,ψ} = η_p χ_{-4}^{δ_ψ} ψ`,
 and `B_{1,f}^{(q)} = (1/q) ∑_{x≤q} x f(x)`. For an odd prime `ℓ`, `Q_ℓ` is the group of squares, `(B_s, C_s)` an

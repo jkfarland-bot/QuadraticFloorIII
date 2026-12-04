@@ -9,6 +9,7 @@ version: v1.0.0
 date-released: 2026-12-03
 license: Apache-2.0
 repository-code: "https://github.com/jkfarland-bot/QuadraticFloorIII"
+doi: "10.5281/zenodo.24802427"
 keywords:
   - floor sums
   - generalized Bernoulli numbers
@@ -17,3 +18,12 @@ keywords:
   - Lean 4
   - Mathlib
   - formal verification
+references:
+  - type: article
+    title: "Quadratic floor sums III: the fibre coordinates at every odd prime, and a sextic coordinate at ell = 7, formalized in Lean"
+    authors:
+      - family-names: Farland
+        given-names: Joseph S.
+        orcid: "https://orcid.org/0009-0007-6809-804X"
+    year: 2026
+    doi: "10.5281/zenodo.24805520"
