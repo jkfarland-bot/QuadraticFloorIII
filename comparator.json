@@ -1,6 +1,6 @@
 {
   "challenge_module": "QuadraticFloorIII.Challenge",
-  "solution_module": "Solution",
+  "solution_module": "QuadraticFloorIII.Solution",
   "theorem_names": [
     "QuadraticFloorIII.char_sq_eq_one_iff",
     "QuadraticFloorIII.fibre_prime",

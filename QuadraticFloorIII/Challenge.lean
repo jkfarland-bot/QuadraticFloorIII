@@ -9,7 +9,7 @@ public import Mathlib
 
 This file is the statement surface for Lean's comparator. It restates the definitions of
 `QuadraticFloorIII/Defs.lean` (proofs inside definitions included) and states each result with `sorry`;
-`Solution.lean` proves every statement with the same name and type, using the development in
+`QuadraticFloorIII/Solution.lean` proves every statement with the same name and type, using the development in
 `QuadraticFloorIII/`. `QuadraticFloorII` supplies the floor sum `floorSum`, admissible pairs, `η_p = eta p`,
 the first Bernoulli number `bern`, the twisted characters `vartheta`, the fibres `fibre`, the Legendre
 character `legChar` and the square classes `sqClasses`; their definitions are restated below.

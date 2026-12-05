@@ -38,7 +38,7 @@ admissible pair with `B_s² ≡ s (mod ℓ)` for each `s ∈ Q_ℓ`, and for a c
 - `floorSum_odd`: `𝒮_{A,B,C}(p)` is odd for every odd `p` and all integers `A`, `B`, `C`.
 - `seven_quadratic`: for an odd prime `p ≠ 7`, `S₁ + S₃ + S₅ - 3 = -((1 + (p/7)) B_{1,η_p}^{(8p)} + B_{1,η_p χ_{-4}(·/7)}^{(56p)})/2`.
 
-`QuadraticFloorIII/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in
+`QuadraticFloorIII/Challenge.lean` restates the definitions and the statements; `QuadraticFloorIII/Solution.lean` imports the proofs in
 `QuadraticFloorIII/`. Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda
 and con-ron kernels (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 

@@ -21,4 +21,4 @@ roots = ["QuadraticFloorIII.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["QuadraticFloorIII.Solution"]
