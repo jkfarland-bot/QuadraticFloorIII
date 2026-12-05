@@ -18,22 +18,25 @@ admissible pair with `B_s² ≡ s (mod ℓ)` for each `s ∈ Q_ℓ`, and for a c
 
 ## What is formalized
 
-- `char_sq_eq_one_iff`, `fibre_prime`, `ne_mul_legChar`: the characters of order dividing `2` modulo `ℓ` are `1` and
+- `char_sq_eq_one_iff`, `fibre_prime`, `ne_mul_legChar`: for an odd prime `ℓ`, the characters of order dividing `2`
+  modulo `ℓ` are `1` and
   `(·/ℓ)`, so the fibre of `ψ` under squaring is `{ψ, ψ (·/ℓ)}`, and these two characters are distinct.
-- `fibre_coordinates`: `∑_{s ∈ Q_ℓ} ψ(s) (𝒮_{ℓ,B_s,C_s}(p) - (-1)^{C_s}) = -F_ψ(p)/2` for every odd prime `ℓ`, every
-  odd prime `p ≠ ℓ` and every `ψ`.
-- `F_inv`, `fibre_inversion`: `F_{ψ⁻¹} = conj F_ψ`, and the floor sums from the `F_ψ`:
-  `𝒮_{ℓ,B_s,C_s}(p) - (-1)^{C_s} = -(1/(2(ℓ-1))) ∑_ψ ψ(s⁻¹) F_ψ(p)`.
-- `F_real`: `F_ψ(p)` is real when `ψ⁴ = 1`.
-- `F_one`: `F_1(p) = (1 - η_p(ℓ)) B_{1,η_p}^{(8p)} + B_{1,ϑ_{p,(·/ℓ)}}^{(8ℓp)}`.
+- `fibre_coordinates`: for odd primes `ℓ` and `p ≠ ℓ`, every character `ψ` modulo `ℓ`, and representatives
+  `(B_s, C_s)` of the square classes `s ∈ Q_ℓ` that are admissible (as in QuadraticFloorII) with `B_s² ≡ s (mod ℓ)`,
+  `∑_{s ∈ Q_ℓ} ψ(s) (𝒮_{ℓ,B_s,C_s}(p) - (-1)^{C_s}) = -F_ψ(p)/2`.
+- `F_inv`, `fibre_inversion`: `F_{ψ⁻¹} = conj F_ψ` for odd `ℓ`; and, under the hypotheses of `fibre_coordinates`, the
+  floor sums from the `F_ψ`: `𝒮_{ℓ,B_s,C_s}(p) - (-1)^{C_s} = -(1/(2(ℓ-1))) ∑_ψ ψ(s⁻¹) F_ψ(p)` for each `s ∈ Q_ℓ`.
+- `F_real`: for odd `ℓ`, `F_ψ(p)` is real when `ψ⁴ = 1`.
+- `F_one`: for an odd prime `p`, `F_1(p) = (1 - η_p(ℓ)) B_{1,η_p}^{(8p)} + B_{1,ϑ_{p,(·/ℓ)}}^{(8ℓp)}`.
 - `F_three_mod_four`: for `ℓ ≡ 3 (mod 4)` and even `ψ`,
   `F_ψ = B_{1,η_p ψ}^{(8ℓp)} + B_{1,η_p χ_{-4} (·/ℓ) ψ}^{(8ℓp)}`.
 - `omega7_two`, `omega7_neg_one`, `omega7_cube`, `omega7_ne_one`: the even cubic character `ω` modulo `7` with
   `ω(2) = ζ = (-1 + √-3)/2`.
-- `seven_sextic`, `seven_characters`, `seven_even`, `floorSum_odd`: with `S_B = 𝒮_{7,B,0}(p)`,
-  `F_ω(p) = B_{1,η_p ω}^{(56p)} + B_{1,η_p χ_{-4}(·/7) ω}^{(56p)} = (S₃ + S₅ - 2S₁) + (S₅ - S₃)√-3`, with both
-  coordinates even.
-- `seven_quadratic`: `S₁ + S₃ + S₅ - 3 = -((1 + (p/7)) B_{1,η_p}^{(8p)} + B_{1,η_p χ_{-4}(·/7)}^{(56p)})/2`.
+- `seven_characters`, `seven_sextic`, `seven_even`: with `S_B = 𝒮_{7,B,0}(p)`,
+  `F_ω(p) = B_{1,η_p ω}^{(56p)} + B_{1,η_p χ_{-4}(·/7) ω}^{(56p)}`, and for an odd prime `p ≠ 7` this equals
+  `(S₃ + S₅ - 2S₁) + (S₅ - S₃)√-3`, with both coordinates even.
+- `floorSum_odd`: `𝒮_{A,B,C}(p)` is odd for every odd `p` and all integers `A`, `B`, `C`.
+- `seven_quadratic`: for an odd prime `p ≠ 7`, `S₁ + S₃ + S₅ - 3 = -((1 + (p/7)) B_{1,η_p}^{(8p)} + B_{1,η_p χ_{-4}(·/7)}^{(56p)})/2`.
 
 `QuadraticFloorIII/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in
 `QuadraticFloorIII/`. Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda
