@@ -9,7 +9,8 @@ odd prime, and a sextic coordinate at ℓ = 7, formalized in Lean* (preprint, Ze
 `c05910e`).
 
 Software DOI (all versions): [10.5281/zenodo.24802427](https://doi.org/10.5281/zenodo.24802427); v1.0.0:
-[10.5281/zenodo.24802428](https://doi.org/10.5281/zenodo.24802428).
+[10.5281/zenodo.24802428](https://doi.org/10.5281/zenodo.24802428); v1.0.1:
+[10.5281/zenodo.24884889](https://doi.org/10.5281/zenodo.24884889).
 
 For an odd prime `p`, `𝒮_{A,B,C}(p) = ∑_{n<p} (-1)^⌊(An² + Bn + C)/p⌋`, `η_p = χ_{-8p}`, `ϑ_{p,ψ} = η_p χ_{-4}^{δ_ψ} ψ`,
 and `B_{1,f}^{(q)} = (1/q) ∑_{x≤q} x f(x)` for a period `q > 0`. For an odd prime `ℓ`, `Q_ℓ` is the group of squares,
