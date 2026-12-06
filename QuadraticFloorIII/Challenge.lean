@@ -18,8 +18,9 @@ character `legChar` and the square classes `sqClasses`; their definitions are re
 /-!
 ## Definitions of the dependency QuadraticFloorII
 
-Restated verbatim from QuadraticFloorII (`QuadraticFloorII/Defs.lean` and `Quartic.lean`, commit c05910e), so that
-this file imports only Mathlib; Comparator checks them against QuadraticFloorII's own definitions, bodies included.
+Restated verbatim from QuadraticFloorII (`QuadraticFloorII/Defs.lean` and `Quartic.lean`, commit c05910e), so that this
+file imports only Mathlib; Comparator compares them with QuadraticFloorII's own definitions through the theorems listed
+in comparator.json whose statements use them.
 -/
 
 namespace QuadraticFloorII
