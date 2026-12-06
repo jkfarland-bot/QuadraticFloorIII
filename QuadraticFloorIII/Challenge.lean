@@ -40,7 +40,8 @@ def Admissible (A : ℕ) (B C : ℤ) : Prop :=
 /-- `η_p = χ_{-8p}`: the Jacobi symbol `(-8p / x)` for odd `x`, and `0` for even `x`. -/
 def eta (p x : ℕ) : ℤ := if Even x then 0 else jacobiSym (-8 * p) x
 
-/-- The first Bernoulli number `B_{1,f}^{(q)} = (1/q) ∑_{x=1}^{q} x f(x)`. -/
+/-- The first Bernoulli number `B_{1,f}^{(q)} = (1/q) ∑_{x=1}^{q} x f(x)` of a function of period `q > 0`. At `q = 0`
+the sum is empty and Lean's `1/0 = 0`, so `bern 0 f = 0`; no statement here uses that value. -/
 noncomputable def bern (q : ℕ) (f : ℕ → ℂ) : ℂ :=
   (1 / (q : ℂ)) * ∑ x ∈ Icc 1 q, (x : ℂ) * f x
 
@@ -73,7 +74,8 @@ namespace QuadraticFloorIII
 
 open Finset QuadraticFloorII
 
-/-- `F_ψ(p) = B_{1,ϑ_{p,ψ}}^{(8ℓp)} + B_{1,ϑ_{p,ψ(·/ℓ)}}^{(8ℓp)}`. -/
+/-- `F_ψ(p) = B_{1,ϑ_{p,ψ}}^{(8ℓp)} + B_{1,ϑ_{p,ψ(·/ℓ)}}^{(8ℓp)}`, meant for `p > 0`: at `p = 0` the period `8ℓp` is
+`0` and `F_ψ(0) = 0` (see `bern`). Every statement about `F` assumes `p > 0` or that `p` is prime. -/
 noncomputable def F (p ℓ : ℕ) [Fact ℓ.Prime] (ψ : DirichletCharacter ℂ ℓ) : ℂ :=
   bern (8 * ℓ * p) (vartheta p ψ) + bern (8 * ℓ * p) (vartheta p (ψ * legChar ℓ))
 
@@ -150,7 +152,7 @@ theorem fibre_coordinates {p : ℕ} [hp : Fact p.Prime] {ℓ : ℕ} [hℓ : Fact
       -(1 / 2) * F p ℓ ψ := by
   sorry
 
-theorem F_inv {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) :
+theorem F_inv {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (_hp0 : 0 < p) (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) :
     F p ℓ ψ⁻¹ = starRingEnd ℂ (F p ℓ ψ) := by
   sorry
 
@@ -162,11 +164,12 @@ theorem fibre_inversion {p : ℕ} [hp : Fact p.Prime] {ℓ : ℕ} [hℓ : Fact �
       -(1 / (2 * ((ℓ : ℂ) - 1))) * ∑ ψ : DirichletCharacter ℂ ℓ, ψ s⁻¹ * F p ℓ ψ := by
   sorry
 
-theorem F_real {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) (h4 : ψ ^ 4 = 1) :
+theorem F_real {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (_hp0 : 0 < p) (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ)
+    (h4 : ψ ^ 4 = 1) :
     (F p ℓ ψ).im = 0 := by
   sorry
 
-theorem F_three_mod_four {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (h3 : ℓ % 4 = 3) (ψ : DirichletCharacter ℂ ℓ)
+theorem F_three_mod_four {p ℓ : ℕ} [hℓ : Fact ℓ.Prime] (_hp0 : 0 < p) (h3 : ℓ % 4 = 3) (ψ : DirichletCharacter ℂ ℓ)
     (he : ψ (-1) = 1) :
     F p ℓ ψ = bern (8 * ℓ * p) (fun x => (eta p x : ℂ) * ψ (x : ZMod ℓ)) +
       bern (8 * ℓ * p) (fun x => (eta p x : ℂ) * (ZMod.χ₄ (x : ZMod 4) : ℂ) * (legendreSym ℓ x : ℂ) *
@@ -206,7 +209,7 @@ theorem seven_quadratic {p : ℕ} [hp : Fact p.Prime] (hp2 : p ≠ 2) (hp7 : p �
         bern (8 * 7 * p) (fun x => (eta p x : ℂ) * (ZMod.χ₄ (x : ZMod 4) : ℂ) * (legendreSym 7 x : ℂ))) := by
   sorry
 
-theorem seven_characters {p : ℕ} :
+theorem seven_characters {p : ℕ} (_hp0 : 0 < p) :
     F p 7 omega7 = bern (8 * 7 * p) (fun x => (eta p x : ℂ) * omega7 (x : ZMod 7)) +
       bern (8 * 7 * p) (fun x => (eta p x : ℂ) * (ZMod.χ₄ (x : ZMod 4) : ℂ) * (legendreSym 7 x : ℂ) *
         omega7 (x : ZMod 7)) := by

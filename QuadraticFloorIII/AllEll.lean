@@ -93,7 +93,7 @@ theorem fibre_coordinates (hp2 : p ≠ 2) (hℓ2 : ℓ ≠ 2) (hpℓ : p ≠ ℓ
 
 omit hp in
 /-- `F_{ψ⁻¹} = conj F_ψ`. -/
-theorem F_inv (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) : F p ℓ ψ⁻¹ = starRingEnd ℂ (F p ℓ ψ) := by
+theorem F_inv (_hp0 : 0 < p) (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) : F p ℓ ψ⁻¹ = starRingEnd ℂ (F p ℓ ψ) := by
   unfold F
   rw [map_add, ← bern_vartheta_inv, ← bern_vartheta_inv, mul_inv, legChar_inv hℓ2]
 
@@ -132,7 +132,7 @@ theorem fibre_inversion (hp2 : p ≠ 2) (hℓ2 : ℓ ≠ 2) (hpℓ : p ≠ ℓ) 
 
 omit hp in
 /-- **Theorem (3).** If `ψ⁴ = 1` (that is, `ψ|_{Q_ℓ}` has order dividing `2`), `F_ψ(p)` is real. -/
-theorem F_real (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) (h4 : ψ ^ 4 = 1) : (F p ℓ ψ).im = 0 := by
+theorem F_real (_hp0 : 0 < p) (hℓ2 : ℓ ≠ 2) (ψ : DirichletCharacter ℂ ℓ) (h4 : ψ ^ 4 = 1) : (F p ℓ ψ).im = 0 := by
   have h := fibre_sum_real' (p := p) ψ h4
   rw [fibre_sum_eq_F hℓ2] at h
   rw [h]; simp
@@ -166,7 +166,7 @@ omit hp in
 /-- **Theorem (4), `ℓ ≡ 3 (mod 4)`.** For an even `ψ`,
 `F_ψ(p) = B_{1,η_p ψ}^{(8ℓp)} + B_{1,η_p χ_{-4} (·/ℓ) ψ}^{(8ℓp)}`; by Dirichlet's formula and for `ψ ≠ 1`
 these are `B_{1,χ_{-8p}ψ}` and `B_{1,χ_{-8ℓp}ψ}`. -/
-theorem F_three_mod_four (h3 : ℓ % 4 = 3) (ψ : DirichletCharacter ℂ ℓ) (he : ψ (-1) = 1) :
+theorem F_three_mod_four (_hp0 : 0 < p) (h3 : ℓ % 4 = 3) (ψ : DirichletCharacter ℂ ℓ) (he : ψ (-1) = 1) :
     F p ℓ ψ = bern (8 * ℓ * p) (fun x => (eta p x : ℂ) * ψ (x : ZMod ℓ)) +
       bern (8 * ℓ * p) (fun x => (eta p x : ℂ) * (ZMod.χ₄ (x : ZMod 4) : ℂ) * (legendreSym ℓ x : ℂ) *
         ψ (x : ZMod ℓ)) := by

@@ -22,7 +22,8 @@ namespace QuadraticFloorIII
 
 open Finset QuadraticFloorII
 
-/-- `F_ψ(p) = B_{1,ϑ_{p,ψ}}^{(8ℓp)} + B_{1,ϑ_{p,ψ(·/ℓ)}}^{(8ℓp)}`. -/
+/-- `F_ψ(p) = B_{1,ϑ_{p,ψ}}^{(8ℓp)} + B_{1,ϑ_{p,ψ(·/ℓ)}}^{(8ℓp)}`, meant for `p > 0`: at `p = 0` the period `8ℓp` is
+`0` and `F_ψ(0) = 0` (see `bern`). Every statement about `F` assumes `p > 0` or that `p` is prime. -/
 noncomputable def F (p ℓ : ℕ) [Fact ℓ.Prime] (ψ : DirichletCharacter ℂ ℓ) : ℂ :=
   bern (8 * ℓ * p) (vartheta p ψ) + bern (8 * ℓ * p) (vartheta p (ψ * legChar ℓ))
 

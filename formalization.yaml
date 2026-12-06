@@ -50,7 +50,9 @@ status:
   scope: >-
     Formalized: the fibre coordinates at A = ell for every odd prime ell, their conjugation and inversion, realness for
     psi^4 = 1, F_1 in Bernoulli form, the characters for ell = 3 mod 4, and the case ell = 7. Not formalized: Dirichlet's
-    class number formula, conductor statements, the non-reality observation and the determinant certificate.
+    class number formula (quoted), the conductor statements (not numerically checked either), the non-reality
+    observation (a finite floating-point test in numerics/nonreal.py) and the determinant certificate (computed exactly
+    in numerics/cert7.py).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -78,7 +80,10 @@ fidelity:
     Characters of Q_ell are represented by characters psi modulo ell; F_psi depends only on psi|_{Q_ell}. The inversion
     formula sums over all characters modulo ell, each restriction counted twice, hence the factor 1/(2(ell - 1)).
     sqrt(-3) is (Real.sqrt 3) * I and zeta = (-1 + sqrt(-3))/2. omega is defined by its values on powers of 3 modulo 7.
-    Class numbers appear only as Bernoulli numbers.
+    Class numbers appear only as Bernoulli numbers. bern q f is (1/q) sum_{x=1}^q x f(x) and is meant for a period
+    q > 0; at q = 0 the sum is empty and 1/0 = 0 in Lean, so bern 0 f = 0 and F p ell psi = 0 at p = 0. F_inv, F_real,
+    F_three_mod_four and seven_characters therefore assume p > 0, and the other statements about F take p prime.
+    Dirichlet's class number formula is quoted; the conductor statements are neither formalized nor numerically checked.
 
 review:
   status: "self-assessed"

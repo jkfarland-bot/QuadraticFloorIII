@@ -125,11 +125,11 @@ theorem seven_quadratic (hp2 : p ≠ 2) (hp7 : p ≠ 7) :
 omit hp in
 /-- **The two sextic characters.** `ω` is even, so
 `F_ω(p) = B_{1,η_p ω}^{(56p)} + B_{1,η_p χ_{-4} (·/7) ω}^{(56p)}`, that is `B_{1,χ_{-8p}ω} + B_{1,χ_{-56p}ω}`. -/
-theorem seven_characters :
+theorem seven_characters (hp0 : 0 < p) :
     F p 7 omega7 = bern (8 * 7 * p) (fun x => (eta p x : ℂ) * omega7 (x : ZMod 7)) +
       bern (8 * 7 * p) (fun x => (eta p x : ℂ) * (ZMod.χ₄ (x : ZMod 4) : ℂ) * (legendreSym 7 x : ℂ) *
         omega7 (x : ZMod 7)) :=
-  F_three_mod_four (by norm_num) omega7 omega7_neg_one
+  F_three_mod_four hp0 (by norm_num) omega7 omega7_neg_one
 
 /-- **The coordinates are even.** `S₃ + S₅ - 2S₁` and `S₅ - S₃` are even integers. -/
 theorem seven_even (hp2 : p ≠ 2) :
